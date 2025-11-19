@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حجز موعد - صالون لمسة إبداعية</title>
+<style>
+body { font-family: Arial; direction: rtl; margin:0; padding:0; background:#f5f5f5;}
+header {background:#222; color:#fff; padding:15px; text-align:center;}
+nav ul {list-style:none; padding:0; display:flex; justify-content:center; gap:10px;}
+nav ul li a {color:#fff; text-decoration:none; padding:5px 10px;}
+nav ul li a:hover {background:#444;}
+main {padding:20px; text-align:center;}
+footer {background:#222; color:#fff; text-align:center; padding:10px;}
+button:hover {background:#e65c00;}
+/* التصميم العام */
+body {
+  font-family: Arial, sans-serif;
+  direction: rtl;
+  margin: 0;
+  padding: 0;
+  background: #f5f5f5;
+}
+
+header {
+  background: #222;
+  color: #fff;
+  padding: 15px;
+  text-align: center;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  padding: 5px 10px;
+}
+
+nav ul li a:hover {
+  background: #444;
+}
+
+main {
+  padding: 20px;
+  text-align: center;
+}
+
+button, .btn {
+  background: #ff6600;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover, .btn:hover {
+  background: #e65c00;
+}
+
+table {
+  margin: 0 auto;
+  border-collapse: collapse;
+}
+
+table, th, td {
+  border: 1px solid #000;
+  padding: 10px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 8px;
+  margin: 5px 0 15px 0;
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* تجاوب للجوال */
+@media (max-width: 600px) {
+  nav ul {
+    flex-direction: column;
+    gap: 5px;
+  }
+  main {
+    padding: 10px;
+  }
+  table, th, td {
+    font-size: 14px;
+  }
+  button, .btn {
+    width: 100%;
+    font-size: 16px;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+<h1>صالون لمسة إبداعية</h1>
+<nav>
+<ul>
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="about.html">من نحن</a></li>
+<li><a href="services.html">خدماتنا</a></li>
+<li><a href="gallery.html">معرض الصور</a></li>
+<li><a href="barbers.html">الحلاقين</a></li>
+<li><a href="booking.html">الحجز</a></li>
+<li><a href="contact.html">اتصل بنا</a></li>
+</ul>
+</nav>
+</header>
+
+<main>
+<h2>حجز موعد</h2>
+<form id="bookingForm">
+<label>الاسم الكامل:</label>
+<input type="text" id="name" required>
+<label>رقم الهاتف:</label>
+<input type="tel" id="phone" required>
+<label>الحلاق:</label>
+<select id="barber" required>
+<option value="محمد علي">محمد علي</option>
+<option value="خالد حسن">خالد حسن</option>
+<option value="سامي فهد">سامي فهد</option>
+</select>
+<label>التاريخ والوقت:</label>
+<input type="datetime-local" id="datetime" required>
+<label>ملاحظات:</label>
+<textarea id="notes"></textarea>
+<button type="submit">إرسال الحجز</button>
+</form>
+</main>
+
+<footer>
+<p>&copy; 2025 صالون لمسة إبداعية</p>
+</footer>
+
+<script>
+document.getElementById('bookingForm').addEventListener('submit', function(e){
+e.preventDefault();
+const name=document.getElementById('name').value;
+const phone=document.getElementById('phone').value;
+const barber=document.getElementById('barber').value;
+const datetime=document.getElementById('datetime').value;
+const notes=document.getElementById('notes').value;
+const message=`تم استلام حجز جديد:
+الاسم: ${name}
+رقم الهاتف: ${phone}
+الحلاق: ${barber}
+التاريخ والوقت: ${datetime}
+ملاحظات: ${notes}`;
+const whatsappNumber='966509084202';
+const url=`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+window.open(url,'_blank');
+});
+</script>
+</body>
+</html>
